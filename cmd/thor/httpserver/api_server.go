@@ -17,7 +17,6 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/pkg/errors"
 
-	"github.com/vechain/thor/v2/api"
 	"github.com/vechain/thor/v2/api/accounts"
 	"github.com/vechain/thor/v2/api/blocks"
 	"github.com/vechain/thor/v2/api/debug"
@@ -26,6 +25,7 @@ import (
 	"github.com/vechain/thor/v2/api/fees"
 	"github.com/vechain/thor/v2/api/middleware"
 	"github.com/vechain/thor/v2/api/node"
+	"github.com/vechain/thor/v2/api/restutil"
 	"github.com/vechain/thor/v2/api/subscriptions"
 	"github.com/vechain/thor/v2/api/transactions"
 	"github.com/vechain/thor/v2/api/transfers"
@@ -69,7 +69,7 @@ type APIConfig struct {
 	SlowQueriesThreshold       int
 	Log5XXErrors               bool
 	MaxLogsOffset              uint64
-	// WriteTimeout zero means api.DefaultWriteTimeout.
+	// WriteTimeout zero means restutil.DefaultWriteTimeout.
 	WriteTimeout time.Duration
 }
 
@@ -80,7 +80,7 @@ func StartAPIServer(
 	txPool txpool.Pool,
 	logDB *logdb.LogDB,
 	bft bft.Committer,
-	nw api.Network,
+	nw node.Network,
 	forkConfig *thor.ForkConfig,
 	config APIConfig,
 ) (string, func(), error) {
@@ -135,7 +135,7 @@ func StartAPIServer(
 	}).Mount(router, "/fees")
 	writeTimeout := config.WriteTimeout
 	if writeTimeout == 0 {
-		writeTimeout = api.DefaultWriteTimeout
+		writeTimeout = restutil.DefaultWriteTimeout
 	}
 	subs := subscriptions.New(repo, origins, config.BacktraceLimit, txPool, config.EnableDeprecated, writeTimeout)
 	subs.Mount(router, "/subscriptions")

@@ -3,7 +3,7 @@
 // Distributed under the GNU Lesser General Public License v3.0 software license, see the accompanying
 // file LICENSE or <https://www.gnu.org/licenses/lgpl-3.0.html>
 
-package api
+package blocks
 
 import (
 	"encoding/json"
@@ -15,14 +15,14 @@ import (
 	"github.com/vechain/thor/v2/tx"
 )
 
-func TestBuildJSONOutputNilTopics(t *testing.T) {
+func TestConvertOutputNilTopics(t *testing.T) {
 	to := thor.BytesToAddress([]byte("to"))
 	clause := tx.NewClause(&to)
 	output := &tx.Output{
 		Events: tx.Events{&tx.Event{Address: thor.BytesToAddress([]byte("addr")), Topics: nil, Data: nil}},
 	}
 
-	jo := buildJSONOutput(thor.Bytes32{}, 0, clause, output)
+	jo := convertOutput(thor.Bytes32{}, 0, clause, output)
 
 	assert.Len(t, jo.Events, 1)
 	assert.NotNil(t, jo.Events[0].Topics)
