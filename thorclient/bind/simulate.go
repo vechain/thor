@@ -11,7 +11,7 @@ import (
 	"github.com/ethereum/go-ethereum/common/hexutil"
 	"github.com/ethereum/go-ethereum/common/math"
 
-	"github.com/vechain/thor/v2/api"
+	"github.com/vechain/thor/v2/api/dto"
 	"github.com/vechain/thor/v2/thor"
 	"github.com/vechain/thor/v2/thorclient"
 	"github.com/vechain/thor/v2/tx"
@@ -19,15 +19,15 @@ import (
 
 // simulateClause simulates the execution of a single clause on top of the best block
 // and returns the simulation result.
-func simulateClause(client *thorclient.Client, caller thor.Address, clause *tx.Clause) (*api.CallResult, error) {
+func simulateClause(client *thorclient.Client, caller thor.Address, clause *tx.Clause) (*dto.CallResult, error) {
 	var to *thor.Address
 	if clause.To() != nil {
 		addr := *clause.To()
 		to = &addr
 	}
-	sim, err := client.InspectClauses(&api.BatchCallData{
+	sim, err := client.InspectClauses(&dto.BatchCallData{
 		Caller: &caller,
-		Clauses: api.Clauses{{
+		Clauses: dto.Clauses{{
 			To:    to,
 			Data:  hexutil.Encode(clause.Data()),
 			Value: (*math.HexOrDecimal256)(clause.Value()),
@@ -47,7 +47,7 @@ func simulateClause(client *thorclient.Client, caller thor.Address, clause *tx.C
 // a large gas budget, but under an exact limit each nested CALL/CREATE keeps back
 // 1/64 of the remaining gas (EIP-150) and can run out. The margin is 20% of the
 // execution gas (about 11 nested levels), and at least 15k.
-func estimateGas(client *thorclient.Client, caller thor.Address, clause *tx.Clause) (uint64, *api.CallResult, error) {
+func estimateGas(client *thorclient.Client, caller thor.Address, clause *tx.Clause) (uint64, *dto.CallResult, error) {
 	gas, err := tx.IntrinsicGas(clause)
 	if err != nil {
 		return 0, nil, fmt.Errorf("failed to calculate intrinsic gas: %w", err)

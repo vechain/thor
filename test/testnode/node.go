@@ -12,13 +12,13 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/vechain/thor/v2/api"
 	"github.com/vechain/thor/v2/api/accounts"
 	"github.com/vechain/thor/v2/api/blocks"
 	"github.com/vechain/thor/v2/api/debug"
 	"github.com/vechain/thor/v2/api/events"
 	"github.com/vechain/thor/v2/api/fees"
 	node2 "github.com/vechain/thor/v2/api/node"
+	"github.com/vechain/thor/v2/api/restutil"
 	"github.com/vechain/thor/v2/api/subscriptions"
 	"github.com/vechain/thor/v2/api/transactions"
 	"github.com/vechain/thor/v2/api/transfers"
@@ -98,7 +98,7 @@ func (n *node) Start() error {
 		PriorityIncreasePercentage: 5,
 		FixedCacheSize:             1000,
 	}).Mount(router, "/fees")
-	subs := subscriptions.New(repo, []string{"*"}, 1000, n.txPool, true, api.DefaultWriteTimeout)
+	subs := subscriptions.New(repo, []string{"*"}, 1000, n.txPool, true, restutil.DefaultWriteTimeout)
 	subs.Mount(router, "/subscriptions")
 
 	n.apiServer = httptest.NewServer(router)
