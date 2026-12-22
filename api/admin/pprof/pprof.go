@@ -9,7 +9,7 @@
 package pprof
 
 import (
-	"net/http/pprof"
+	"net/http/pprof" // #nosec G108 -- handlers are gated behind a runtime featuregate (off by default) and mounted on an explicit gorilla/mux router, not DefaultServeMux
 
 	"github.com/gorilla/mux"
 
