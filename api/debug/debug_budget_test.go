@@ -21,7 +21,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/vechain/thor/v2/api"
+	"github.com/vechain/thor/v2/api/dto"
 	"github.com/vechain/thor/v2/api/restutil"
 	"github.com/vechain/thor/v2/genesis"
 	"github.com/vechain/thor/v2/test/testchain"
@@ -162,7 +162,7 @@ func TestTraceDataBudget(t *testing.T) {
 		summary, st, err := restutil.GetSummaryAndState(rev,
 			thorChain.Repo(), thorChain.Engine(), thorChain.Stater(), thorChain.GetForkConfig())
 		require.NoError(t, err)
-		txCtx, gas, clause, err := d.handleTraceCallOption(&api.TraceCallOption{
+		txCtx, gas, clause, err := d.handleTraceCallOption(&dto.TraceCallOption{
 			Name: "call",
 			To:   new(thor.BytesToAddress([]byte("to"))),
 			Gas:  50000,

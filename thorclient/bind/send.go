@@ -12,7 +12,7 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/vechain/thor/v2/api"
+	"github.com/vechain/thor/v2/api/dto"
 	"github.com/vechain/thor/v2/test/datagen"
 	"github.com/vechain/thor/v2/thor"
 	"github.com/vechain/thor/v2/thorclient"
@@ -170,7 +170,7 @@ func defaultMaxFeePerGas(baseFee, tip *big.Int) *big.Int {
 }
 
 // SubmitAndConfirm implements SendBuilder.Receipt.
-func (b *SendBuilder) SubmitAndConfirm(ctx context.Context) (*api.Receipt, *tx.Transaction, error) {
+func (b *SendBuilder) SubmitAndConfirm(ctx context.Context) (*dto.Receipt, *tx.Transaction, error) {
 	transaction, err := b.Submit()
 	if err != nil {
 		return nil, nil, err

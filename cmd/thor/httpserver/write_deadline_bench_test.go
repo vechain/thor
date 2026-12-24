@@ -13,7 +13,6 @@ import (
 
 	"github.com/gorilla/handlers"
 
-	"github.com/vechain/thor/v2/api"
 	"github.com/vechain/thor/v2/api/restutil"
 )
 
@@ -31,7 +30,7 @@ const (
 func newBenchServer(b *testing.B, h http.Handler) string {
 	b.Helper()
 	ts := httptest.NewUnstartedServer(h)
-	ts.Listener = withWriteDeadline(ts.Config, ts.Listener, api.DefaultWriteTimeout)
+	ts.Listener = withWriteDeadline(ts.Config, ts.Listener, restutil.DefaultWriteTimeout)
 	ts.Start()
 	b.Cleanup(ts.Close)
 	return ts.URL
